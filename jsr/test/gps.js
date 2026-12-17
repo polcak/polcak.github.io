@@ -55,10 +55,17 @@ function showGPSData() {
 }
 
 function watchGPSPosition() {
-	id = navigator.geolocation.watchPosition(drawPosition);
-	document.getElementById("placeToWriteWatchPositionId").innerHTML = "<b>watchPosition handle ID:</b> " + id + "<br>";
-	document.getElementById("clearWatchButton").enabled = true;
-	document.getElementById("clearWatchButton").disabled = false;
+	var text = "";
+	try {
+		id = navigator.geolocation.watchPosition(drawPosition);
+		text = "<b>watchPosition handle ID:</b> " + id + "<br>";
+		document.getElementById("clearWatchButton").enabled = true;
+		document.getElementById("clearWatchButton").disabled = false;
+	}
+	catch (e) {
+		text = "Exception: " + e.toString();
+	}
+	document.getElementById("placeToWriteWatchPositionId").innerHTML = text;
 }
 
 function clearGPSWatch() {
